@@ -1,6 +1,6 @@
 ## Model creation
 
-The plugin uses a binary classifier saved in `.pmml` format and inferences with the use of [PMML4S](https://github.com/autodeployai/pmml4s). There are many ways to obtain a model in that format but we will describe the pipeline used in the creation of the classifier used in the plugin.
+The plugin uses sklearn binary classifiers saved `.pmml` format and inferences with the use of [PMML4S](https://github.com/autodeployai/pmml4s). There are many ways to obtain a model in that format but we will describe the pipeline used in the creation of the classifier used in the plugin.
 
 ### Step 1, Train a model with [sklearn](https://scikit-learn.org/stable/)
 Most of the sklearn's models are supported by the PMML converter but it's best to first consult with the [list](https://github.com/jpmml/jpmml-sklearn#supported-packages) of such ML models. 
