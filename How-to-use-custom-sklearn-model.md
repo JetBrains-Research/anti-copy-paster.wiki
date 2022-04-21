@@ -1,6 +1,6 @@
 ## Model creation
 
-The plugin uses sklearn binary classifiers saved `.pmml` format and inferences with the use of [PMML4S](https://github.com/autodeployai/pmml4s). There are many ways to obtain a model in that format but we will describe the pipeline used in the creation of the classifier used in the plugin.
+The plugin can use a sklearn binary classifier saved `.pmml` format and inferences with the use of [PMML4S](https://github.com/autodeployai/pmml4s). There are many ways to obtain a model in that format but we will describe the pipeline used in the creation of the classifier used in the plugin.
 
 ### Step 1, Train a model with [sklearn](https://scikit-learn.org/stable/)
 Most of the sklearn's models are supported by the PMML converter but it's best to first consult with the [list](https://github.com/jpmml/jpmml-sklearn#supported-packages) of such ML models. 
@@ -29,4 +29,13 @@ E.g. if one wants the model to not access feature 'TotalSymbols', then they shou
 P.s. the order in which features' id are passed matters.
 
 ### Step 4, add the `.pmml` model file to `src/main/resources/`
-Once you add the corresponding file to the specified directory, the plugin built with Gradle task `buildPlugin` will use the model you created!
+
+### Step 5, slightly modify source code
+
+In class `RefactoringNotificationTask`, change row `Prediction model = new TensorflowModel()` in method `run()`, to 
+
+```
+Prediction model = new ScikitModel()
+```
+
+Once you perform all the steps, the plugin built with Gradle task `buildPlugin` will use the model you created!
